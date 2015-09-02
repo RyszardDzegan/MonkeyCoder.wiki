@@ -41,24 +41,28 @@ The `vb` variable seen in the above code snippet stands for _Variable Bag_ and i
 
     foreach (var vb in vm)
     {
-        // The original algorithm with variables initialization replaced with values from vb properties
+        // The original algorithm with variables
+        // initialization replaced with values from vb properties
     }
 
 The `vm` stands for _Variable Manager_ and it is just an `IEnumerable<Variables>` that contains all variations of all possible values for `Min` and `Max` properties. We create it using `VariableManagerFactory.Create` method, which is overloaded to cover simple and more complex scenarios. Here is the example of usage:
 
-    var vm = VariableManagerFactory.Create<Variables>(new { Min = new[] { -1, 10 }, Max = { -1, 10 } });
+    var vm = VariableManagerFactory.Create<Variables>(
+        new { Min = new[] { -1, 10 }, Max = { -1, 10 } });
 
 Notice, that we used an anonymous type (but we could use a predefined type as well) that has properties of the same name as `Variables` type. The only difference is that we used a collection of `int` instead of just `int` as in case of `Variables`. Since possible values are the same for both properties, we can extract them to another variable:
 
     var possibleValues = new[] { -1, 10 };
-    var vm = VariableManagerFactory.Create<Variables>(new { Min = possibleValues, Max = possibleValues });
+    var vm = VariableManagerFactory.Create<Variables>(
+        new { Min = possibleValues, Max = possibleValues });
 
 What's left is to put almost intouched original algorithm into previously seen loop and check which variations make our algorithm giving expected results:
 
     public void Solves_min_max_algorithm_when_initial_values_are_missing()
     {
         var possibleValues = new[] { -1, 10 };
-        var vm = VariableManagerFactory.Create<Variables>(new { Min = possibleValues, Max = possibleValues });
+        var vm = VariableManagerFactory.Create<Variables>(
+            new { Min = possibleValues, Max = possibleValues });
 
         var fails = new List<Variables>();
         var successes = new List<Variables>();

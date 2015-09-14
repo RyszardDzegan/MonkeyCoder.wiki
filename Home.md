@@ -87,4 +87,4 @@ What's left is to put almost intouched original algorithm into previously seen l
         }
     }
 
-You can find working test cases in `MonkeyCoder.Variables.Tests.MinMaxTests.cs` file.
+You can find working test cases in `MonkeyCoder.PoC.MinMax.cs` file.
